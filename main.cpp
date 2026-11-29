@@ -76,10 +76,10 @@ int main(int argc, char* argv[]) {
             int owner_two_step = 0;
 
             for (int attempt = 0; attempt < attempts; ++attempt) {
-                // 10 outcomes out of 1000 correspond to 1 percent.
+                // Каждые 10 чисел из 1000 дают 1% вероятности.
                 const bool knows_password_only = random_number(generator) <= password_chance * 10;
                 const bool knows_password_two_step = random_number(generator) <= password_chance * 10;
-                // Only one outcome out of 1000 is a correct guess.
+                // Только число 1 означает, что посторонний угадал код.
                 const bool guesses_code = knows_password_two_step && random_number(generator) == 1;
                 const bool receives_code = random_number(generator) > owner_failure * 10;
 
