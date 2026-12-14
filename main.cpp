@@ -4,26 +4,9 @@
 #include <random>
 #include <string>
 
-bool canLogIn(bool password_known, bool needs_code, bool code_correct) {
-    if (!password_known) {
-        return false;
-    }
-    if (needs_code) {
-        return code_correct;
-    }
-    return true;
-}
-
+bool canLogIn(bool password_known, bool needs_code, bool code_correct);
 bool checkCase(bool password_known, bool code_correct,
-               bool expected_password, bool expected_two_step) {
-    const bool password = canLogIn(password_known, false, code_correct);
-    const bool two_step = canLogIn(password_known, true, code_correct);
-    const bool passed = password == expected_password && two_step == expected_two_step;
-    std::cout << "password=" << password_known << " code=" << code_correct
-              << " | password_only=" << password << " two_step=" << two_step
-              << " | " << (passed ? "PASS" : "FAIL") << '\n';
-    return passed;
-}
+               bool expected_password, bool expected_two_step);
 
 int main(int argc, char* argv[]) {
     if (argc == 2 && std::string(argv[1]) == "--test") {
@@ -126,4 +109,25 @@ int main(int argc, char* argv[]) {
         }
     }
     return 0;
+}
+
+bool canLogIn(bool password_known, bool needs_code, bool code_correct) {
+    if (!password_known) {
+        return false;
+    }
+    if (needs_code) {
+        return code_correct;
+    }
+    return true;
+}
+
+bool checkCase(bool password_known, bool code_correct,
+               bool expected_password, bool expected_two_step) {
+    const bool password = canLogIn(password_known, false, code_correct);
+    const bool two_step = canLogIn(password_known, true, code_correct);
+    const bool passed = password == expected_password && two_step == expected_two_step;
+    std::cout << "password=" << password_known << " code=" << code_correct
+              << " | password_only=" << password << " two_step=" << two_step
+              << " | " << (passed ? "PASS" : "FAIL") << '\n';
+    return passed;
 }
